@@ -1,0 +1,2 @@
+# PacketLens UI
+Mode: Operate. Preserve the existing navy, white and teal interface. Use a dense single workspace with the packet list and detailed inspector in parallel. System sans for interface text, monospace for packet values. Teal identifies primary operations, default routes and selected frames. Red indicates stopping or errors. Keep raw identifiers accessible on demand, show adapter names, IPs and known connection state first. Keep all packet data local.

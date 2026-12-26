@@ -1,0 +1,6 @@
+/packetlens
+*.exe
+*.pcapng
+*.pcap
+!testdata/fixture.pcap
+/.codex/

@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>PacketLens</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f5f9;
+      color: #192941;
+      font: 14px system-ui;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-width: 760px;
+    }
+    header,
+    nav,
+    footer,
+    .bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    header {
+      background: #10213b;
+      color: white;
+      padding: 10px 18px;
+    }
+    strong {
+      font-size: 19px;
+      letter-spacing: -0.7px;
+    }
+    header span {
+      color: #c0cedf;
+      margin-left: 15px;
+      border-left: 1px solid #486079;
+      padding-left: 20px;
+      max-width: 34vw;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      border: 1px solid #d6dfea;
+      border-radius: 7px;
+      background: white;
+      color: inherit;
+      padding: 8px 13px;
+    }
+    button,
+    select,
+    summary,
+    tr {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 550;
+      font-size: 13px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    header button {
+      background: #203753;
+      border-color: #3b506c;
+    }
+    .primary {
+      background: #58e1c2;
+      border-color: transparent;
+      color: #0f3341;
+    }
+    .push {
+      margin-left: auto;
+    }
+    nav {
+      padding: 12px 16px;
+    }
+    input {
+      flex: 1;
+      min-width: 100px;
+      padding: 11px 15px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 31%);
+      gap: 10px;
+      padding: 0 16px 10px;
+      min-height: 0;
+      flex: 1;
+    }
+    section,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #dbe3ed;
+      border-radius: 8px;
+      overflow: auto;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+    }
+    .bar {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e1e7ef;
+      font-weight: 650;
+    }
+    .scroll {
+      overflow: auto;
+      flex: 1;
+    }
+    table {
+      border-spacing: 0;
+      width: 100%;
+      text-align: left;
+      white-space: nowrap;
+      font:
+        12px ui-monospace,
+        Consolas,
+        monospace;
+    }
+    td,
+    th {
+      padding: 8px 10px;
+      border-bottom: 1px solid #edf1f6;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #f6f8fc;
+      color: #596c85;
+      font: 600 12px system-ui;
+      cursor: default;
+    }
+    td:last-child {
+      min-width: 180px;
+      max-width: 32vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    tbody tr:hover {
+      background: #f4f9fa;
+    }
+    tr.active {
+      background: #dff8f3 !important;
+      outline: 1px solid #93d7ca;
+      outline-offset: -1px;
+    }
+    em {
+      font: 600 11px system-ui;
+      font-style: normal;
+      background: #e5efff;
+      color: #2355ae;
+      border-radius: 5px;
+      padding: 3px 7px;
+    }
+    .DNS {
+      color: #7644ad;
+      background: #f2eaff;
+    }
+    .HTTP {
+      color: #087362;
+      background: #d3f6ee;
+    }
+    .UDP {
+      background: #fff1d7;
+      color: #8d5000;
+    }
+    small,
+    footer {
+      font-size: 12px;
+      color: #5e7087;
+      font-weight: 500;
+    }
+    footer {
+      padding: 0 16px 8px;
+    }
+    #detail {
+      padding: 15px;
+      overflow-wrap: anywhere;
+    }
+    details {
+      border-bottom: 1px solid #e2e9f0;
+      padding: 14px 0;
+    }
+    summary {
+      font-weight: 600;
+    }
+    pre {
+      font: 12px/1.7 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 9px 0 0;
+      color: #415571;
+    }
+    #follow {
+      width: 100%;
+      background: #124d53;
+      color: white;
+      border: 0;
+      margin: 16px 0 0;
+      padding: 11px;
+    }
+    dialog {
+      width: min(760px, 90%);
+      padding: 20px;
+      max-height: 85vh;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #0a1f3866;
+    }
+    dialog .bar {
+      padding: 0 0 14px;
+    }
+    article {
+      padding: 13px;
+      margin: 12px 0;
+      border-radius: 8px;
+      background: #e9f2ff;
+    }
+    article.back {
+      background: #ddf8ef;
+    }
+    #msg {
+      color: #a43e22;
+    }
+    #msg:empty {
+      display: none;
+    }
+    #msg {
+      padding: 0 20px 12px;
+    }
+    #pages {
+      justify-content: center;
+      padding: 8px;
+    }
+    #pages button {
+      padding: 4px 10px;
+    }
+    #dump {
+      white-space: pre;
+      font-size: 11px;
+    }
+    h3 {
+      font-size: 14px;
+      margin: 16px 0 0;
+    }
+
+    :root {
+      color-scheme: light;
+      accent-color: #087e71;
+      --ink: #192941;
+      --muted: #53677e;
+      --line: #dae3ed;
+      --brand: #0c766b;
+    }
+    :focus-visible {
+      outline: 2px solid #179d89;
+      outline-offset: 2px;
+    }
+    ::selection {
+      background: #bdece2;
+      color: #143a39;
+    }
+    input {
+      caret-color: var(--brand);
+    }
+    header .primary {
+      background: #58e1c2;
+      border-color: #58e1c2;
+      color: #0f3341;
+    }
+    header button.stop {
+      background: #bd3b43;
+      border-color: #d26066;
+      color: white;
+    }
+    #notice {
+      color: #246e63;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #state {
+      white-space: nowrap;
+    }
+    #detail h3 {
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 10px 0 2px;
+    }
+    #detail summary {
+      font-size: 13px;
+    }
+    #empty[hidden],
+    .adapter-id[hidden] {
+      display: none !important;
+    }
+    #empty {
+      padding: 60px 18px !important;
+    }
+    .adapter-hint {
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .adapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .adapter-option {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 12px;
+      text-align: left;
+      width: 100%;
+      border-radius: 7px;
+      padding: 12px 14px;
+      background: #fff;
+      align-items: center;
+      font-weight: 500;
+    }
+    .adapter-option:hover {
+      background: #f3faf8;
+      border-color: #82c8b9;
+      filter: none;
+    }
+    .adapter-option.recommended {
+      background: #eef9f6;
+      border-color: #80c9b8;
+    }
+    .adapter-title {
+      font-size: 14px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+    .adapter-ip {
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      grid-column: 1/-1;
+    }
+    .adapter-state {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .adapter-state.on {
+      color: #087362;
+      font-weight: 650;
+    }
+    .adapter-id {
+      grid-column: 1/-1;
+      color: #53677e;
+      overflow-wrap: anywhere;
+      font:
+        11px ui-monospace,
+        Consolas,
+        monospace;
+    }
+    .adapter-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      margin: 0 0 12px;
+    }
+    .adapter-tools label {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #53677e;
+    }
+    .adapter-tools input[type="checkbox"] {
+      min-width: 0;
+      flex: none;
+      margin: 0;
+    }
+    .adapter-tools input[type="search"] {
+      font-size: 13px;
+      min-width: 110px;
+      padding: 7px 10px;
+    }
+    .empty-filter {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .Undecoded {
+      color: #6e552f;
+      background: #fff2d6;
+    }
+    @media (max-width: 1000px) {
+      header span {
+        max-width: 20vw;
+        padding-left: 10px;
+        margin-left: 4px;
+      }
+      main {
+        grid-template-columns: minmax(0, 1fr) 290px;
+      }
+      header {
+        gap: 7px;
+      }
+      header button {
+        padding: 7px 9px;
+      }
+      th,
+      td {
+        padding: 7px 8px;
+      }
+    }
+  </style>
+  <header>
+    <svg
+      width="30"
+      height="30"
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="#58e1c2"
+      stroke-width="3"
+      stroke-linecap="round"
+    >
+      <circle cx="13" cy="13" r="10" />
+      <path d="M21 21L29 29M8 13h2l2-4 3 8 2-4h1" /></svg
+    ><strong>PacketLens</strong><span id="name"></span
+    ><button class="push" id="open">Open capture</button
+    ><input hidden type="file" id="file" accept=".pcap,.pcapng,.cap" /><button
+      id="save"
+    >
+      Save copy</button
+    ><button class="primary" id="live">Start capture</button>
+  </header>
+  <nav>
+    <input
+      type="search"
+      id="query"
+      aria-label="Filter packets"
+      placeholder="Filter packets   ·   tcp.port == 80 && ip.addr == 10.0.0.24   or search text"
+    /><button id="help">Filter help</button
+    ><select id="protocol" aria-label="Protocol">
+      <option value="">All protocols</option>
+      <option>TCP</option>
+      <option>HTTP</option>
+      <option>UDP</option>
+      <option>DNS</option>
+      <option>ARP</option>
+      <option>ICMP</option>
+      <option>ICMPv6</option>
+      <option>Undecoded</option>
+    </select>
+  </nav>
+  <div role="status" id="msg"></div>
+  <main>
+    <section>
+      <div class="bar">
+        Packets <small id="count"></small
+        ><small class="push" id="state"></small>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Time (s)</th>
+              <th>Source</th>
+              <th>Destination</th>
+              <th>Protocol</th>
+              <th>Bytes</th>
+              <th>Info</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div
+          id="empty"
+          style="padding: 48px 24px; text-align: center; color: #596c85"
+        >
+          <h2 style="color: #192941; font-size: 20px">No capture open</h2>
+          <p>Open a PCAP or PCAPNG file, or start a live capture.</p>
+          <button id="emptyOpen">Open capture file</button>
+        </div>
+      </div>
+      <div class="bar" id="pages">
+        <button id="prev">Previous</button><small id="page"></small
+        ><input
+          id="jump"
+          type="number"
+          min="1"
+          value="1"
+          aria-label="Page number"
+          style="flex: none; width: 80px; min-width: 0; padding: 4px 8px"
+        /><button id="next">Next</button>
+      </div>
+    </section>
+    <aside>
+      <div class="bar">
+        Packet details <small class="push" id="num"></small>
+      </div>
+      <div id="detail"></div>
+    </aside>
+  </main>
+  <footer>
+    <span id="stats"></span><span id="notice" role="status"></span>
+    <span id="version" class="push">PacketLens v3 RC</span>
+  </footer>
+  <dialog>
+    <div class="bar">
+      <b id="title"></b
+      ><button class="push" onclick="this.closest('dialog').close()">
+        Close
+      </button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      el = (tag, t = "", p) => {
+        let a = document.createElement(tag);
+        a.textContent = t;
+        if (p) p.append(a);
+        return a;
+      };
+    const post = async (path, body, signal) => {
+      let r = await fetch(path, {
+        method: "POST",
+        headers: { "X-Local": "1" },
+        body,
+        signal,
+      });
+      if (!r.ok) throw Error(await r.text());
+      return r;
+    };
+    const bytes = (h) =>
+        Uint8Array.from(h.match(/../g) || [], (x) => parseInt(x, 16)),
+      ascii = (h) =>
+        h.replace(/../g, (x) => {
+          let n = parseInt(x, 16);
+          return n >= 32 && n <= 126 ? String.fromCharCode(n) : ".";
+        });
+    function dump(h) {
+      return (h.match(/.{1,16}/g) || [])
+        .map(
+          (s, i) =>
+            (i * 8).toString(16).padStart(4, "0") +
+            "  " +
+            s.match(/../g).join(" ").padEnd(24) +
+            " " +
+            ascii(s),
+        )
+        .join("\n");
+    }
+    const desktop = new URLSearchParams(location.search).has("desktop");
+    let exporting = false;
+    async function download(data, name) {
+      if (!name || exporting) return;
+      if (desktop) {
+        exporting = true;
+        $("#notice").textContent = "Preparing export…";
+        try {
+          const result = await (
+            await post("save?name=" + encodeURIComponent(name), new Blob(data))
+          ).json();
+          $("#notice").textContent = result.saved
+            ? "Saved " + result.name
+            : "Save cancelled";
+        } catch (e) {
+          fail(e);
+          $("#notice").textContent = "";
+        } finally {
+          exporting = false;
+        }
+        return;
+      }
+      let a = el("a");
+      a.href = URL.createObjectURL(new Blob(data));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    let frames = [],
+      shown = [],
+      selected,
+      page = 0,
+      original = [],
+      filename,
+      controller,
+      streams = new Map(),
+      matchedKey = null,
+      scanned = 0,
+      byteTotal = 0,
+      streamTotal = 0;
+    const tcp = (f) =>
+        ["TCP", "HTTP"].includes(f.Proto) &&
+        f.Details?.some((x) => x.startsWith("TCP\n")),
+      udp = (f) => ["DNS", "UDP"].includes(f.Proto);
+    function add(f) {
+      f.id = frames.push(f);
+      byteTotal += f.Size;
+      if (!tcp(f)) return;
+      f.from = f.Src + " / " + f.Sport;
+      f.to = f.Dst + " / " + f.Dport;
+      let k = [f.from, f.to].sort().join("|"),
+        s = streams.get(k);
+      if (
+        !s ||
+        (f.Syn &&
+          !f.Ack &&
+          (!s[0].Syn || s[0].Seq !== f.Seq || s[0].from !== f.from))
+      ) {
+        streams.set(k, (s = []));
+        streamTotal++;
+      }
+      f.stream = s;
+      s.push(f);
+    }
+    function assemble(s) {
+      let blocks = [];
+      for (let from of new Set(s.map((f) => f.from))) {
+        let a = s.filter((f) => f.from === from && (f.Payload || f.Syn));
+        if (!a.length) continue;
+        let base = a[0].Seq,
+          pos = (f) => (f.Seq + Number(!!f.Syn) - base) | 0;
+        a.sort((x, y) => pos(x) - pos(y));
+        let end = pos(a[0]),
+          order = 0;
+        for (let f of a) {
+          let p = pos(f),
+            gap = Math.max(0, p - end),
+            h = f.Payload.slice(Math.max(0, end - p) * 2);
+          if (!h) continue;
+          order = Math.max(order, f.id);
+          blocks.push({ f, h, gap, order });
+          end = p + f.Payload.length / 2;
+        }
+      }
+      return blocks.sort((a, b) => a.order - b.order);
+    }
+    function modal(t) {
+      $("#title").textContent = t;
+      $("#body").replaceChildren();
+      $("dialog").showModal();
+      return $("#body");
+    }
+    function follow(s) {
+      let box = modal("TCP stream · " + s.length + " packets"),
+        blocks = assemble(s),
+        bar = el("div", "", box);
+      bar.className = "bar";
+      let mode = el("select", "", bar);
+      for (let t of ["Text", "Hex"]) mode.add(new Option(t));
+      let dir = el("select", "", bar);
+      dir.add(new Option("Both directions", ""));
+      for (let t of new Set(s.map((f) => f.from))) dir.add(new Option(t));
+      let save = el("button", "Export view", bar),
+        out = el("div", "", box);
+      function draw() {
+        out.replaceChildren();
+        for (let { f, h, gap } of blocks) {
+          if (dir.value && dir.value !== f.from) continue;
+          let a = el("article", "", out);
+          if (f.from !== s[0].from) a.className = "back";
+          el("b", "#" + f.id + "   " + f.from + " → " + f.to, a);
+          if (gap) el("div", "Missing " + gap + " bytes", a);
+          el(
+            "pre",
+            mode.value === "Text"
+              ? new TextDecoder().decode(bytes(h))
+              : dump(h),
+            a,
+          );
+        }
+        if (!out.children.length)
+          out.textContent = "No TCP payload in this view.";
+      }
+      mode.onchange = dir.onchange = draw;
+      save.onclick = () => download([out.innerText], "stream.txt");
+      draw();
+    }
+    function inspect(f) {
+      selected = f;
+      let d = $("#detail");
+      d.replaceChildren();
+      $("#num").textContent = f ? "#" + f.id : "";
+      if (!f) {
+        d.textContent = "No packets selected";
+        return;
+      }
+      el("em", f.Proto, d).className = f.Proto;
+      el("h3", f.Info || f.Proto, d);
+      if (f.stream) {
+        let b = el("button", "Follow TCP stream →", d);
+        b.id = "follow";
+        b.onclick = () => follow(f.stream);
+      }
+      for (let part of [
+        "Frame " + f.id + " · " + f.Size + " bytes\nTimestamp " + f.Time,
+        ...(f.Details || []),
+      ]) {
+        let [t, ...v] = part.split("\n"),
+          a = el("details", "", d);
+        el("summary", t, a);
+        el("pre", v.join("\n"), a);
+        a.open = t === "TCP" || t === f.Proto;
+      }
+      el("h3", "Packet bytes", d);
+      el("pre", dump(f.Raw), d).id = "dump";
+    }
+    function term(q) {
+      q = q.trim().toLowerCase();
+      if (q === "tcp") return tcp;
+      if (q === "udp") return udp;
+      if (["dns", "http", "arp", "icmp", "icmpv6", "undecoded"].includes(q))
+        return (f) => f.Proto.toLowerCase() === q;
+      let m = q.match(
+        /^(ip\.(?:addr|src|dst)|tcp\.port|udp\.port|frame\.len|frame\.number)\s*==\s*([^\s]+)$/,
+      );
+      if (m)
+        return (f) =>
+          ({
+            "ip.addr": [f.Src, f.Dst],
+            "ip.src": [f.Src],
+            "ip.dst": [f.Dst],
+            "tcp.port": tcp(f) ? [f.Sport, f.Dport] : [],
+            "udp.port": udp(f) ? [f.Sport, f.Dport] : [],
+            "frame.len": [f.Size],
+            "frame.number": [f.id],
+          })[m[1]].some((v) => String(v).toLowerCase() === m[2]);
+      return (f) =>
+        !q ||
+        [f.Src, f.Dst, f.Info, f.Proto].join(" ").toLowerCase().includes(q) ||
+        ascii(f.Raw).toLowerCase().includes(q);
+    }
+    function render(reset = false) {
+      if (reset) page = 0;
+      let tests = [$("#protocol").value, ...$("#query").value.split("&&")].map(
+        term,
+      );
+      let key = $("#protocol").value + "\0" + $("#query").value;
+      if (key !== matchedKey) {
+        shown = [];
+        scanned = 0;
+        matchedKey = key;
+      }
+      for (; scanned < frames.length; scanned++) {
+        let f = frames[scanned];
+        if (tests.every((t) => t(f))) shown.push(f);
+      }
+      $("#empty").hidden = frames.length > 0;
+      $("#emptyOpen").disabled = $("#open").disabled;
+
+      let total = Math.max(1, Math.ceil(shown.length / 100));
+      page = Math.max(0, Math.min(page, total - 1));
+      let rows = shown.slice(page * 100, page * 100 + 100),
+        tb = $("tbody");
+      tb.replaceChildren();
+      if (frames.length && !rows.length) {
+        let tr = el("tr", "", tb);
+        let td = el("td", "No packets match these filters", tr);
+        td.colSpan = 7;
+        td.className = "empty-filter";
+      }
+      if (!selected || !rows.includes(selected)) inspect(rows[0]);
+      for (let f of rows) {
+        let tr = el("tr", "", tb);
+        if (selected === f) tr.className = "active";
+        tr.tabIndex = 0;
+        tr.setAttribute("aria-label", "Packet " + f.id + ", " + f.Proto);
+        tr.setAttribute("aria-selected", selected === f ? "true" : "false");
+        for (let v of [
+          f.id,
+          (f.Time - frames[0].Time).toFixed(6),
+          f.Src,
+          f.Dst,
+        ])
+          el("td", v, tr);
+        el("em", f.Proto, el("td", "", tr)).className = f.Proto;
+        el("td", f.Size, tr);
+        el("td", f.Info, tr).title = f.Info;
+        tr.onclick = () => {
+          let previous = tb.querySelector(".active");
+          previous?.classList.remove("active");
+          previous?.setAttribute("aria-selected", "false");
+          tr.setAttribute("aria-selected", "true");
+          tr.className = "active";
+          inspect(f);
+        };
+        tr.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            tr.click();
+          }
+        };
+      }
+      $("#count").textContent = shown.length + " of " + frames.length;
+      $("#page").textContent = page + 1 + " / " + total;
+      $("#jump").value = page + 1;
+      $("#jump").max = total;
+      $("#prev").disabled = !page;
+      $("#next").disabled = page + 1 >= total;
+      $("#stats").textContent =
+        byteTotal.toLocaleString() +
+        " bytes   ·   " +
+        streamTotal +
+        " TCP streams";
+    }
+    $("#query").oninput = $("#protocol").onchange = () => render(true);
+    $("#prev").onclick = () => {
+      page--;
+      render();
+    };
+    $("#next").onclick = () => {
+      page++;
+      render();
+    };
+    $("#help").onclick = () =>
+      el(
+        "pre",
+        "Search text or use tcp, udp, dns, http, arp, icmp, icmpv6, undecoded.\nCombine exact matches with &&. Supported fields include\n\nip.addr == 10.0.0.24 && tcp.port == 80\nip.src == 10.0.0.1\nip.dst == 10.0.0.24\nudp.port == 53\nframe.len == 60\nframe.number == 6\n\nOther expressions are treated as text.",
+        modal("Display filters"),
+      );
+    function reset(name) {
+      filename = name;
+      $("#name").textContent = name;
+      $("#name").title = name;
+      frames = [];
+      shown = [];
+      scanned = 0;
+      matchedKey = null;
+      byteTotal = 0;
+      streamTotal = 0;
+      streams.clear();
+      original = [];
+      selected = null;
+      $("#query").value = $("#protocol").value = "";
+      page = 0;
+      $("#msg").textContent = "";
+      $("#notice").textContent = "";
+    }
+    function fail(e) {
+      $("#msg").textContent = e.message;
+    }
+    function busy(on) {
+      $("#open").disabled = on;
+      $("#emptyOpen").disabled = on;
+      $("#save").disabled = on || !original.length;
+      $("#live").disabled = on && !controller;
+    }
+    async function eachLine(response, callback) {
+      const reader = response.body
+        .pipeThrough(new TextDecoderStream())
+        .getReader();
+      let pending = "";
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          pending += value;
+          const lines = pending.split("\n");
+          pending = lines.pop();
+          for (const line of lines) {
+            if (line) callback(JSON.parse(line));
+          }
+        }
+        if (pending.trim()) callback(JSON.parse(pending));
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
+      }
+    }
+    async function read(file, name) {
+      if (file.size > 256 * 1024 * 1024) {
+        fail(Error("Maximum capture size: 256 MiB"));
+        return;
+      }
+      busy(true);
+      reset(name);
+      render(true);
+      $("#state").textContent = "Reading capture…";
+      let done = false,
+        lastRender = 0;
+      try {
+        await eachLine(await post("read", file), (f) => {
+          if (f.error) throw Error(f.error);
+          if (f.done) {
+            done = true;
+            return;
+          }
+          add(f);
+          if (Date.now() - lastRender > 250) {
+            render();
+            lastRender = Date.now();
+          }
+        });
+        if (!done) throw Error("Upload interrupted");
+        original = [file];
+        $("#state").textContent = "Offline";
+      } catch (e) {
+        reset("No capture");
+        fail(e);
+        $("#state").textContent = "Upload failed";
+      } finally {
+        render(true);
+        busy(false);
+      }
+    }
+    $("#emptyOpen").onclick = $("#open").onclick = () => $("#file").click();
+    $("#jump").onchange = () => {
+      page = Math.floor(Number($("#jump").value || 1)) - 1;
+      render();
+    };
+    $("#file").onchange = (e) => {
+      let f = e.target.files[0];
+      if (f) read(f, f.name);
+      e.target.value = "";
+    };
+    $("#save").onclick = () => download(original, filename);
+    $("#live").onclick = async () => {
+      if (controller) {
+        controller.abort();
+        return;
+      }
+      $("#live").disabled = true;
+      try {
+        let box = modal("Capture interfaces");
+        let intro = el("p", "Finding available network adapters…", box);
+        intro.className = "adapter-hint";
+        let list = await (await post("interfaces")).json();
+        if (!$("dialog").open) return;
+        intro.textContent =
+          "Choose your active Wi-Fi or Ethernet adapter. The default route is the connection Windows or Linux uses for outbound traffic.";
+        let tools = el("div", "", box);
+        tools.className = "adapter-tools";
+        let query = el("input", "", tools);
+        query.type = "search";
+        query.placeholder = "Find an adapter";
+        query.setAttribute("aria-label", "Find an adapter");
+        let label = el("label", "", tools);
+        let toggle = el("input", "", label);
+        toggle.type = "checkbox";
+        label.append("Show device IDs");
+        let results = el("div", "", box);
+        results.className = "adapter-list";
+        function draw() {
+          results.replaceChildren();
+          let n = 0;
+          for (let a of list) {
+            const ips = (a.IPs || []).filter(
+              (ip) => !ip.toLowerCase().startsWith("fe80:"),
+            );
+            if (
+              ![a.Name, a.Kind, a.Status, a.Device, ...ips]
+                .join(" ")
+                .toLowerCase()
+                .includes(query.value.trim().toLowerCase())
+            )
+              continue;
+            n++;
+            let row = el("button", "", results);
+            row.className =
+              "adapter-option" + (a.Default ? " recommended" : "");
+            el("span", a.Name, row).className = "adapter-title";
+            el("span", a.Default ? "Default route" : a.Status, row).className =
+              "adapter-state" +
+              (a.Default || a.Status === "Connected" ? " on" : "");
+            el(
+              "span",
+              a.Kind +
+                (ips.length
+                  ? "  ·  " + ips.join("  ·  ")
+                  : "  ·  No IP address found"),
+              row,
+            ).className = "adapter-ip";
+            let raw = el("span", a.Device, row);
+            raw.className = "adapter-id";
+            raw.hidden = !toggle.checked;
+            row.onclick = () => {
+              $("dialog").close();
+              start(a.ID, a.Name);
+            };
+          }
+          if (!n) {
+            let empty = el(
+              "p",
+              list.length
+                ? "No matching adapters."
+                : "No interfaces available. Verify dumpcap and capture permissions.",
+              results,
+            );
+            empty.className = "adapter-hint";
+          }
+        }
+        query.oninput = toggle.onchange = draw;
+        draw();
+        query.focus();
+      } catch (e) {
+        $("dialog").close();
+        fail(e);
+      } finally {
+        $("#live").disabled = false;
+      }
+    };
+    async function start(id, adapterName) {
+      controller = new AbortController();
+      busy(true);
+      $("#live").textContent = "Stop capture";
+      $("#live").classList.add("stop");
+      $("#state").textContent = "Starting…";
+      let header = false,
+        parts = [],
+        partSize = 0,
+        reason = "Stopped",
+        timer;
+      function pack() {
+        if (parts.length) {
+          original.push(new Blob(parts));
+          parts = [];
+          partSize = 0;
+        }
+      }
+      try {
+        timer = setInterval(() => {
+          if (header) render();
+        }, 500);
+        await eachLine(
+          await post("live?id=" + id, null, controller.signal),
+          (event) => {
+            if (event.error) throw Error(event.error);
+            if (event.end) {
+              reason = event.end;
+              return;
+            }
+            if (event.header) {
+              reset("capture.pcap");
+              header = true;
+              original = [bytes(event.header)];
+              $("#state").textContent = "Capturing · " + adapterName;
+              $("#notice").textContent = "Interface: " + adapterName;
+              render(true);
+              return;
+            }
+            if (!header || !event.frame || !event.record)
+              throw Error("Invalid capture data");
+            add(event.frame);
+            parts.push(bytes(event.record), bytes(event.frame.Raw));
+            partSize += 16 + event.frame.Size;
+            if (partSize >= 262144) pack();
+          },
+        );
+        if (!header) throw Error("No capture header received");
+      } catch (e) {
+        if (e.name !== "AbortError") {
+          fail(e);
+          reason = "Capture failed";
+        }
+      } finally {
+        clearInterval(timer);
+        pack();
+        controller.abort();
+        controller = null;
+        $("#live").textContent = "Start capture";
+        $("#live").classList.remove("stop");
+        $("#state").textContent = reason;
+        render();
+        busy(false);
+      }
+    }
+    $("#version").textContent = desktop
+      ? "PacketLens v3 RC · Desktop"
+      : "PacketLens v3 RC · Browser";
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === "o" && !$("#open").disabled) {
+        e.preventDefault();
+        $("#file").click();
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === "s" && !$("#save").disabled) {
+        e.preventDefault();
+        $("#save").click();
+      }
+    });
+    reset("No capture");
+    $("#state").textContent = "Ready";
+    render(true);
+    busy(false);
+  </script>
+</html>
